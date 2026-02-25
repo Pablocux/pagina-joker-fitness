@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Pablo Camarero Novoa">
+    <meta name="description" content="Joker Fitness">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Joker Fitness</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <a href="#"><img src="assets/logo2.png" alt="Joker Fitness | Pagina principal"></a>
+            <button class="hamburguesa" id="hamburguesa">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <ul class="menu">
+                <li><a href="#planes">Planes</a></li>
+                <li><a href="#">¿Quien soy?</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <section class="hero" id="hero">
+        <div class="dock-carrusel">
+            <div class="flecha izquierda"></div>
+            <ul class="list-carrusel">
+                <li class="active">
+                    <img src="assets/banner1.jpg" alt="Entrenamiento de brazo">
+                    <div class="texto-carrusel">
+                        <h2>Rompe tus límites</h2>
+                        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatem incidunt temporibus deleniti laborum quos autem consequatur dicta porro. Eaque reprehenderit voluptates ratione corrupti libero et ipsum velit nulla. Sint, saepe?</p>
+                    </div>
+                </li>
+                <li>
+                    <img src="assets/banner2.jpg" alt="Entrenamiento de pecho">
+                    <div class="texto-carrusel">
+                        <h2>Sobre mi</h2>
+                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Assumenda ab numquam commodi, dolore ducimus eligendi laboriosam exercitationem molestiae natus nostrum maxime, expedita pariatur ut culpa nesciunt reiciendis dolores dolor earum.</p>
+                    </div>
+                </li>
+            </ul>
+            <div class="flecha derecha"></div>
+        </div>
+    </section>
+    <section class="characteristics" id="carac">
+        <div class="dock-characteristics">
+            <div class="characteristic">
+                <img src="assets/cronometro.png" alt="Icono cronometro" >
+                <h3 class="characteristics-title">ENTRENADOR PERSONAL FITNESS</h3>
+                <p class="characteristics-text">Deja las excusas atrás y empieza a construir el cuerpo que quieres. Te
+                    ofrezco un plan de entrenamiento y nutrición 100% a tu medida. Yo aporto el conocimiento y la
+                    estrategia; tú solo tienes que poner la disciplina. ¿Empezamos?</p>
+            </div>
+            <div class="characteristic">
+                <img src="assets/pesa.png" alt="Icono pesa" >
+                <h3 class="characteristics-title">DEFINIR Y AUMENTAR LA MASA MUSCULAR</h3>
+                <p class="characteristics-text">Ya sea que busques ganar masa muscular o definir tu figura, diseño tu
+                    plan nutricional 100% a medida. Potenciaremos tus resultados fusionando entrenamiento de fuerza y
+                    cardio para llevar tu cuerpo al siguiente nivel</p>
+            </div>
+            <div class="characteristic">
+                <img src="assets/birrete.png" alt="Icono birrete">
+                <h3 class="characteristics-title">CONOCIMIENTO JUNTO A EXPERIENCIA</h3>
+                <p class="characteristics-text">Más allá de la estética, te propongo una evolución. No te limites a
+                    seguir instrucciones: aprende a dominar tu metabolismo y tu entrenamiento. Lleva tu cuerpo al
+                    siguiente nivel absorbiendo las claves de cada fase de tu preparación</p>
+            </div>
+        </div>
+    </section>
+    <section class="planes" id="planes">
+        <div class="dock-planes">
+            <div class="planes">
+                <img src="assets/platano.jpg" alt="1 Mes">
+                <h4 class="characteristics-title">1 MES</h3>
+                <ol>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                </ol>
+            </div>
+            <div class="planes">
+                <img src="assets/platano.jpg" alt="3 Meses">
+                <h4 class="characteristics-title">3 MESES</h3>
+                <ol>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                </ol>
+            </div>
+            <div class="planes">
+                <img src="assets/platano.jpg" alt="6 Meses" >
+                <h4 class="characteristics-title">6 MESES</h3>
+                <ol>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                    <li>Lorem ipsum dolor sit amet consectetur adipisicing elit.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+    <section id="contacto" class="contacto">
+        <div class="dock-contacto">
+            <div class="info-contacto" >
+                <h2>CONTACTA</h2>
+                <p>¿Tienes dudas? Ponte en contacto conmigo y te responderé con la mayor brevedad posible.</p>
+            </div>
+            <form action="https://formspree.io/f/TU_CODIGO_AQUI" method="POST" class="formulario">
+                <label for="email" class="sr-only">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="E-Mail" required>
+
+                <label for="mensaje" class="sr-only">Tu mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="¿Qué dudas tienes?" required></textarea>
+                <button type="submit">ENVIAR</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <div class="legal">
+            <a href="aviso-legal.html">Aviso Legal</a>
+
+            <a href="privacidad.html">Política de Privacidad</a>
+            <a href="cookies.html">Cookies</a>
+        </div>
+         <div class="copyright">
+            <p>&copy; 2026 Joker Fitness. Todos los derechos reservados.</p>
+        </div>
+        <div class="redes-sociales">
+            <a href="https://www.instagram.com/jokerfitness._/" target="_blank">Instagram</a>
+        </div>
+        <div class="redes-sociales">
+            <a href="https://www.youtube.com/@jokerfitness5187" target="_blank">Youtube</a>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>

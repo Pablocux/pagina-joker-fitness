@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap');
+
+:root {
+    /* Paleta de colores */
+    --color-fondo: black;       
+    --color-texto: white;       
+    --color-rojo: red;      
+    --color-verde: green;       
+    --color-gris: gray; 
+    --color-morado: purple;       
+    
+    /* Tipografía */
+    --fuente-principal: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body {
+    background: linear-gradient(90deg, var(--color-morado),var(--color-verde) );
+    color: var(--color-texto);
+    font-family: var(--fuente-principal);
+    line-height: 1.6; 
+    overflow-x: hidden; 
+}
+
+a {
+    text-decoration: none;
+    color: inherit; 
+    transition: 0.3s; 
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+/* HEADER */
+
+#header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    
+    /* Fondo transparente con degradado */
+    background: linear-gradient(180deg, rgba(0,0,0,0.8) 0%, transparent 100%);
+    
+    padding: 1rem 5%;
+    z-index: 1000;
+    
+    
+    /* Añadimos 'border' a la transición para que aparezca suave */
+    transition: background-color 0.5s ease, padding 0.3s ease, border 0.3s ease;
+}
+
+/* Estado cuando bajamos (Fondo Negro) */
+#header.abajo {
+    background-color: rgba(0, 0, 0, 0.95);
+    padding: 0.8rem 5%;
+    
+}
+/* EL BORDE DEGRADADO (Técnica del Pseudo-elemento) */
+#header::after {
+    content: ''; /* Necesario para que exista */
+    position: absolute;
+    bottom: 0; /* Pegado al suelo del header */
+    left: 0;
+    width: 100%;
+    height: 3px; /* El grosor del borde */
+    
+    /* El degradado Joker: de Verde a Morado */
+    background: linear-gradient(90deg, var(--color-verde), var(--color-morado));
+    
+    /* El truco de la desaparición */
+    opacity: 0; /* Invisible al principio */
+    transition: opacity 0.5s ease; /* Aparecerá suavemente */
+}
+
+/* Cuando bajamos, encendemos la luz */
+#header.abajo::after {
+    opacity: 1; /* ¡Visible! */
+}
+
+
+/* MENU */
+
+nav {
+    display: flex; /* La magia: pone el logo y el menú en la misma línea */
+    justify-content: space-between; /* Uno a cada extremo */
+    align-items: center; /* Centrados verticalmente */
+    height: 60px;
+}
+
+/* Estilo del Logo */
+nav img {
+    height: 175px; /* Ajusta esto según tu logo real */
+    width: auto;
+    padding: 5px;
+}
+
+/* Estilo del Menú (ul) */
+.menu {
+    display: flex; /* Pone los enlaces en fila horizontal */
+    gap: 30px; /* Espacio entre cada enlace */
+}
+
+/* Estilo de los Enlaces (a) */
+.menu li a {
+    font-size: 0.9rem;
+    font-weight: 700; /* Letra gordita */
+    text-transform: uppercase; /* Todo en mayúsculas automáticas */
+    letter-spacing: 1px; /* Espacio entre letras para elegancia */
+    position: relative; /* Necesario para el efecto de subrayado */
+}
+
+/* Efecto Hover (cuando pasas el ratón) */
+.menu li a:hover {
+    color: var(--color-morado); /* Se pone rojo (o el color que elegiste) */
+}
+
+.hamburguesa {
+    display: none; /* Oculto en PC */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001; /* Para que quede por encima de todo */
+}
+
+/* Las 3 líneas individuales */
+.hamburguesa .bar {
+    width: 100%;
+    height: 3px;
+    background-color: white; /* Color de las líneas */
+    border-radius: 3px;
+    transition: all 0.3s ease-in-out; /* ¡La clave de la suavidad! */
+}
+
+/* Mostrar solo en móvil */
+
+
+.hamburguesa.active .bar:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+/* 2. La línea del medio: se hace invisible */
+.hamburguesa.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+/* 3. La línea de abajo: sube y gira al revés */
+.hamburguesa.active .bar:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+.hamburguesa:hover .bar {
+    background-color: var(--color-morado);
+}
+.hamburguesa.active:hover .bar {
+    background-color: var(--color-rojo);
+}
+
+.hamburguesa.active ~ .menu {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+        
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+        
+        /* AÑADE ESTO PARA QUE LLEGUE HASTA ABAJO 👇 */
+    height: 100vh; 
+        
+    background-color: black;
+    padding: 20px 0;
+}
+
+#header.menu-abierto {
+    background-color: black;
+}
+#header.menu-abierto::after {
+    opacity: 1;
+}
+
+
+/* =========================================
+   SECCIÓN HERO (CARRUSEL) - CORREGIDO
+   ========================================= */
+
+/* 1. El marco principal */
+.hero {
+    height: 100vh; /* Altura pantalla completa */
+    width: 100%;
+    position: relative;
+    overflow: hidden; /* Recorta lo que sobre */
+}
+
+
+/* 1. El contenedor padre: La referencia */
+.dock-carrusel {
+    position: relative; /* ¡Tu respuesta correcta! */
+    height: 100%;
+    width: 100%;
+}
+
+.flecha {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;  /* Tu tamaño elegido */
+    height: 50px; /* IMPORTANTE: Ahora necesitamos altura fija */
+    cursor: pointer;
+    z-index: 20;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.5));
+    
+    /* Configuración para que la imagen de fondo se vea bien */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    
+    /* Transición suave para el cambio de color */
+    transition: background-image 0.3s ease; 
+}
+/* --- FLECHA IZQUIERDA --- */
+.izquierda {
+    left: 20px;
+    /* Imagen Blanca (Normal) */
+    background-image: url("../assets/izquierda.svg" );
+}
+.izquierda:hover {
+    /* Imagen Color (Al pasar el ratón) */
+    background-image: url("../assets/izquierda-morada.svg");
+}
+
+/* --- FLECHA DERECHA --- */
+.derecha {
+    right: 20px; 
+    /* Imagen Blanca (Normal) */
+    background-image: url("../assets/derecha.svg");
+}
+
+.derecha:hover {
+    /* Imagen Color (Al pasar el ratón) */
+    background-image: url("../assets/derecha-verde.svg");
+}
+
+/* 3. La lista (Nombre corregido: list-carrusel) */
+.list-carrusel {
+    height: 100%;
+    width: 100%;
+    padding: 0; /* Quitamos padding por si acaso */
+    list-style: none;
+}
+
+/* 4. Cada diapositiva */
+.list-carrusel li {
+    position: absolute; /* Todas una encima de otra */
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    opacity: 0; /* Invisibles por defecto */
+    transition: opacity 0.8s ease-in-out; /* ¡Aquí está la magia! */
+    pointer-events: none; /* Para que no bloqueen clics mientras son invisibles */
+}
+
+/* La que tenga esta clase será la que se vea */
+.list-carrusel li.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* TRUCO TEMPORAL: Mostramos solo la primera para ver el diseño */
+.list-carrusel li:first-child {
+    display: block;
+}
+
+/* 5. La Imagen de fondo */
+.list-carrusel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Esto hace que la foto rellene todo sin deformarse */
+    filter: brightness(0.6); /* Oscurece la foto */
+}
+
+/* 6. El Texto Flotante */
+.texto-carrusel {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centrado perfecto */
+    text-align: center;
+    width: 80%;
+    z-index: 10;
+}
+
+.texto-carrusel h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+/* =========================================
+                CARACTERISTICAS
+   ========================================= */
+section.characteristics,section.planes,section.contacto {
+    padding: 10px;
+
+} 
+.dock-characteristics,.dock-planes,.dock-contacto {
+    background-color: black; /* El fondo sólido */
+    padding: 40px; 
+    border-radius: 50px;
+    width: 100%;
+    height: 100%;
+    display: flex; /* ¡La orden mágica! */
+    /* Esto asegura que se alineen al centro verticalmente si uno tiene más texto que otro */
+    align-items: start;
+    gap: 50px;
+}
+.dock-contacto{
+    background-color: var(--color-rojo);
+}
+.characteristic img{
+    align-self: center;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+}
+div.characteristics{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border: 20px;
+}
+
+.planes img{
+    border-radius: 10px;
+}
+footer{ 
+    border-top: 2px solid var(--color-gris);
+    background-color: var(--color-fondo);
+}
+
+@media (max-width: 768px) {
+    .hamburguesa {
+        display: flex; /* Se muestra y se organiza flexiblemente */
+    }
+    .menu {
+        display: none; /* Por ahora ocultamos el menú en móviles */
+    }
+    .dock-characteristics,.dock-planes {
+        flex-direction: column; /* Apila los elementos verticalmente */
+        align-items: center; /* Centra los elementos */
+    }
+
+    /* Opcional: Centrar el texto en móvil para que se vea mejor */
+    .characteristic,.planes {
+        text-align: center;
+        width: 100%; /* Asegura que usen todo el ancho disponible */
+    }
+    
+    /* Centramos también los iconos si se habían quedado a la izquierda */
+    .characteristic img,.planes img{
+        margin: 0 auto 20px auto; 
+    }
+}
