@@ -203,6 +203,7 @@ nav img {
 /* 1. El marco principal */
 .hero {
     height: 100vh; /* Altura pantalla completa */
+    height: 100svh; /* En móvil, descuenta la barra del navegador */
     width: 100%;
     position: relative;
     overflow: hidden; /* Recorta lo que sobre */
@@ -217,6 +218,9 @@ nav img {
 }
 
 .flecha {
+    border: none;
+    background-color: transparent;
+    padding: 0;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -283,11 +287,6 @@ nav img {
     pointer-events: auto;
 }
 
-/* TRUCO TEMPORAL: Mostramos solo la primera para ver el diseño */
-.list-carrusel li:first-child {
-    display: block;
-}
-
 /* 5. La Imagen de fondo */
 .list-carrusel img {
     width: 100%;
@@ -307,6 +306,7 @@ nav img {
     z-index: 10;
 }
 
+.texto-carrusel h1,
 .texto-carrusel h2 {
     font-size: 3rem;
     font-weight: 900;
@@ -341,16 +341,7 @@ section.characteristics,section.planes,section.contacto {
     height: 100px;
     margin-bottom: 20px;
 }
-div.characteristics{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    border: 20px;
-}
-
-.planes img{
+.plan img{
     border-radius: 10px;
 }
 footer{ 
@@ -365,19 +356,133 @@ footer{
     .menu {
         display: none; /* Por ahora ocultamos el menú en móviles */
     }
-    .dock-characteristics,.dock-planes {
+    .dock-characteristics,.dock-planes,.dock-contacto {
         flex-direction: column; /* Apila los elementos verticalmente */
         align-items: center; /* Centra los elementos */
     }
 
     /* Opcional: Centrar el texto en móvil para que se vea mejor */
-    .characteristic,.planes {
+    .dock-contacto { align-items: stretch; gap: 20px; padding: 30px 20px; }
+    .formulario { width: 100%; }
+    .texto-carrusel h1, .texto-carrusel h1,
+.texto-carrusel h2 { font-size: 2rem; }
+    .characteristic,.plan {
         text-align: center;
         width: 100%; /* Asegura que usen todo el ancho disponible */
     }
     
     /* Centramos también los iconos si se habían quedado a la izquierda */
-    .characteristic img,.planes img{
+    .characteristic img,.plan img{
         margin: 0 auto 20px auto; 
     }
 }
+
+
+/* =========================================
+   ACCESIBILIDAD Y COMPLEMENTOS
+   ========================================= */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    background: white;
+    color: black;
+    padding: 10px 16px;
+    border-radius: 6px;
+    z-index: 2000;
+}
+.skip-link:focus { top: 10px; }
+
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.characteristics-title { font-size: 1.1rem; }
+.characteristic p, .plan ol { margin-top: 0.5rem; }
+.plan ol { padding-left: 1.4rem; }
+.characteristic, .plan, .info-contacto, .formulario { flex: 1; min-width: 0; }
+
+/* Formulario */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.formulario input[type="email"],
+.formulario textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+.formulario textarea { resize: vertical; }
+.formulario button {
+    align-self: flex-start;
+    padding: 12px 32px;
+    border: 2px solid white;
+    border-radius: 999px;
+    background: black;
+    color: white;
+    font-family: inherit;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.formulario button:hover { background: white; color: black; }
+.consentimiento {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 0.85rem;
+}
+.consentimiento a { text-decoration: underline; }
+
+/* Pie de página */
+footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 30px;
+    padding: 20px 5%;
+    font-size: 0.9rem;
+}
+footer .legal, footer .redes-sociales { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+footer a { text-decoration: underline; text-underline-offset: 3px; }
+footer a:hover { color: var(--color-morado); }
+
+/* Páginas legales */
+.pagina-legal { max-width: 800px; margin: 0 auto; padding: 140px 20px 60px; }
+.pagina-legal h1 { margin-bottom: 1.5rem; }
+.pagina-legal h2 { margin: 1.5rem 0 0.5rem; font-size: 1.2rem; }
+.pagina-legal p, .pagina-legal ul { margin-bottom: 1rem; }
+.pagina-legal ul { list-style: disc; padding-left: 1.4rem; }
+.pagina-legal a { text-decoration: underline; }
+.pagina-legal .borrador { background: rgba(255,255,255,0.15); padding: 10px 14px; border-radius: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+}
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 90px; }
+
+.precio { font-size: 1.6rem; font-weight: 900; margin: 0.3rem 0; }
+.aviso-demo { font-size: 0.9rem; }
+
+.plan img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
